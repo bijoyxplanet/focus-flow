@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Flow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus Flow</h1>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="streakValue">0</span>
+          <span class="stat-label">day streak</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="todayValue">0</span>
+          <span class="stat-label">sessions today</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="timer-card">
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="focus">Focus</button>
+          <button class="mode-tab" data-mode="short">Short Break</button>
+          <button class="mode-tab" data-mode="long">Long Break</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="100"></circle>
+          </svg>
+          <div class="time-display" id="timeDisplay">25:00</div>
+        </div>
+
+        <div class="controls">
+          <button id="resetBtn" class="btn btn-ghost" title="Reset">&#8635;</button>
+          <button id="startBtn" class="btn btn-primary">Start</button>
+          <button id="skipBtn" class="btn btn-ghost" title="Skip">&#9199;</button>
+        </div>
+
+        <p class="current-task" id="currentTaskLabel">No task selected</p>
+      </section>
+
+      <section class="tasks-card">
+        <h2>Tasks</h2>
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="What are you working on?" autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-small">Add</button>
+        </form>
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+    </main>
+
+    <div class="celebrate" id="celebrate"></div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
